@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:spbos/common/input_format.dart';
+import 'package:spbos/common/widgets/common_space.dart';
 
 class SellingPointScreen extends StatelessWidget {
-  const SellingPointScreen({super.key});
+  SellingPointScreen({super.key});
+
+  final TextEditingController _amountController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +14,8 @@ class SellingPointScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Punto de Venta')),
       body: Column(
         children: [
-          TotalTextInput(amountController: amountController)
+          const VSpace(space: 40),
+          TotalTextInput(amountController: _amountController)
         ],
       ),
     );
