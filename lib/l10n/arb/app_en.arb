@@ -1,0 +1,23 @@
+{
+    "@@locale": "en",
+    "accountLoginTitle": "Account Login",
+    "@accountLoginTitle": {
+        "description": "Title for Account Login Screen"
+    },
+    "accountLoginButton": "Login",
+    "@accountLoginButton": {
+        "description": "Text for the Login button"
+     },
+    "errorEmailEmpty": "Email can't be empty",
+    "@errorEmailEmpty": {
+        "description": "The Email field cannot be empty."
+     },
+    "errorEmailNotValid": "Email is not valid",
+    "@errorEmailNotValid": {
+        "description": "The Email field it is not a valid format."
+     },
+    "businessSelectionTitle": "Business Selection",
+    "@businessSelectionTitle": {
+        "description": "Title for the Business Selection screen."
+     }
+}

@@ -1,0 +1,23 @@
+{
+    "@@locale": "es",
+    "accountLoginTitle": "Ingreso de Cuenta",
+    "@accountLoginTitle": {
+        "description": "Titulo para la Pantalla de Logueo"
+    },
+    "accountLoginButton": "Ingresar",
+    "@accountLoginButton": {
+        "description": "Texto para el botón de Logueo"
+     },
+    "errorEmailEmpty": "El Email no puede quedar vacío",
+    "@errorEmailEmpty": {
+        "description": "El campo de Email no puede quedar vacío."
+     },
+    "errorEmailNotValid": "El Email no es valido",
+    "@errorEmailNotValid": {
+        "description": "El campo de Email necesita tener un formato valido."
+     },
+    "businessSelectionTitle": "Selección de Negocio",
+    "@businessSelectionTitle": {
+        "description": "Título para la pantalla de selección de negocio."
+     }
+}

@@ -1,0 +1,172 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:spbos/common/constants.dart';
+import 'package:spbos/common/utils.dart';
+import 'package:spbos/common/widgets/common_home_item.dart';
+
+class SubMenuScreen extends StatelessWidget {
+  SubMenuScreen({required this.section, super.key});
+
+  final HomeSection section;
+
+  final _scrollController = ScrollController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          section.title,
+          textAlign: (Platform.isIOS || Platform.isMacOS)
+              ? TextAlign.center
+              : TextAlign.start,
+          style: const TextStyle(fontSize: 18),
+        ),
+      ),
+      body: RawScrollbar(
+        controller: _scrollController,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: Constants.maxWidth),
+            child: ScrollConfiguration(
+              behavior: ScrollConfiguration.of(context).copyWith(
+                scrollbars: false,
+              ),
+              child: SingleChildScrollView(
+                controller: _scrollController,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 25,
+                    vertical: 40,
+                  ),
+                  child: StaggeredGrid.count(
+                    crossAxisCount: 4,
+                    mainAxisSpacing: 25,
+                    crossAxisSpacing: 25,
+                    children: _selectSubMenu(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _selectSubMenu() {
+    if (section == HomeMenuSection.movementRegister) {
+      return [
+        StaggeredGridTile.count(
+          crossAxisCellCount: 2,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeRegisterSection.uploadRegister,
+            onTap: () {},
+          ),
+        ),
+        StaggeredGridTile.count(
+          crossAxisCellCount: 2,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeRegisterSection.withdrawRegister,
+            onTap: () {},
+          ),
+        ),
+        StaggeredGridTile.count(
+          crossAxisCellCount: 2,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeRegisterSection.paymentProviders,
+            onTap: () {},
+          ),
+        ),
+        StaggeredGridTile.count(
+          crossAxisCellCount: 2,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeRegisterSection.controlRegister,
+            onTap: () {},
+          ),
+        ),
+      ];
+    } else if (section == HomeMenuSection.sellingSection) {
+      return [
+        StaggeredGridTile.count(
+          crossAxisCellCount: 2,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeSellSection.openRegister,
+            onTap: () {},
+          ),
+        ),
+        StaggeredGridTile.count(
+          crossAxisCellCount: 2,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeSellSection.sellingPoint,
+            onTap: () {},
+          ),
+        ),
+        StaggeredGridTile.count(
+          crossAxisCellCount: 4,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeSellSection.closingRegister,
+            onTap: () {},
+          ),
+        ),
+      ];
+    } else if (section == HomeMenuSection.providersProducts) {
+      return [
+        StaggeredGridTile.count(
+          crossAxisCellCount: 2,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeProvidersSection.inReceipt,
+            onTap: () {},
+          ),
+        ),
+        StaggeredGridTile.count(
+          crossAxisCellCount: 2,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeProvidersSection.inArticles,
+            onTap: () {},
+          ),
+        ),
+      ];
+    } else if (section == HomeMenuSection.stock) {
+      return [
+        StaggeredGridTile.count(
+          crossAxisCellCount: 2,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeStockSection.stockControl,
+            onTap: () {},
+          ),
+        ),
+        StaggeredGridTile.count(
+          crossAxisCellCount: 2,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeStockSection.outArticle,
+            onTap: () {},
+          ),
+        ),
+        StaggeredGridTile.count(
+          crossAxisCellCount: 4,
+          mainAxisCellCount: 2,
+          child: CommonHomeItem(
+            section: HomeStockSection.inArticle,
+            onTap: () {},
+          ),
+        ),
+      ];
+    }
+    return [];
+  }
+}
