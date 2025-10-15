@@ -27,7 +27,7 @@ dependencies:
   shared_preferences: ^2.5.3
   shrink_flutter: ^0.0.6
 
-  bloc: ^9.0.1
+  bloc: ^9.1.0
   flutter_bloc: ^9.1.1
 
   intl: ^0.20.2
