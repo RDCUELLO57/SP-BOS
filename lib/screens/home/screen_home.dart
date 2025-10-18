@@ -19,7 +19,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
     return Consumer<HandlerViewModel>(
       builder: (context, handler, child) {
         if (handler.getUser() != null) {
@@ -47,7 +46,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                       padding: EdgeInsets.symmetric(
                         vertical: 40,
-                        horizontal: size.width * 0.05,
+                        horizontal: context.width * 0.05,
                       ),
                       children: [
                         CommonHomeItem(
@@ -209,7 +208,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   Future<void> _goToSettings(BuildContext context) async {
     Navigator.of(context).pop();
-    await Navigator.of(context).push(SettingsScreen.route());
+    await context.push(SettingsScreen.route());
   }
 
   Future<void> _logoutUser(

@@ -15,12 +15,10 @@ class SettingsScreen extends StatefulWidget {
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
 
-  static Route<dynamic> route() {
-    return MaterialPageRoute(
-      builder: (_) => ChangeNotifierProvider(
-        create: (context) => SettingsViewModel(),
-        child: const SettingsScreen(),
-      ),
+  static Widget route() {
+    return ChangeNotifierProvider(
+      create: (context) => SettingsViewModel(),
+      child: const SettingsScreen(),
     );
   }
 }

@@ -1,10 +1,12 @@
 import 'dart:io';
 
+import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:spbos/common/constants.dart';
 import 'package:spbos/common/utils.dart';
 import 'package:spbos/common/widgets/common_home_item.dart';
+import 'package:spbos/screens/home/sub_menu/selling_point/screen_selling_point.dart';
 
 class SubMenuScreen extends StatelessWidget {
   SubMenuScreen({required this.section, super.key});
@@ -46,7 +48,7 @@ class SubMenuScreen extends StatelessWidget {
                     crossAxisCount: 4,
                     mainAxisSpacing: 25,
                     crossAxisSpacing: 25,
-                    children: _selectSubMenu(),
+                    children: _selectSubMenu(context),
                   ),
                 ),
               ),
@@ -57,7 +59,7 @@ class SubMenuScreen extends StatelessWidget {
     );
   }
 
-  List<Widget> _selectSubMenu() {
+  List<Widget> _selectSubMenu(BuildContext context) {
     if (section == HomeMenuSection.movementRegister) {
       return [
         StaggeredGridTile.count(
@@ -100,7 +102,7 @@ class SubMenuScreen extends StatelessWidget {
           mainAxisCellCount: 2,
           child: CommonHomeItem(
             section: HomeSellSection.openRegister,
-            onTap: () {},
+            onTap: () => context.push(SellingPointScreen.route()),
           ),
         ),
         StaggeredGridTile.count(

@@ -1,4 +1,6 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 enum HomeRegisterSection implements HomeSection {
   uploadRegister(
@@ -230,4 +232,38 @@ interface class HomeSection {
   final String title;
   final IconData icon;
   final List<Color> colors;
+}
+
+String currencyFormat(String value) {
+  print('AQUI: $value');
+  return NumberFormat.currency(
+    locale: 'es',
+    name: 'ARS',
+  ).format(double.parse(value));
+}
+
+String currencyFormatList(List<double> list) {
+  return NumberFormat.currency(
+    locale: 'es',
+    name: 'ARS',
+    decimalDigits: 2,
+  ).format(list.isEmpty ? 0 : list.sum);
+}
+
+TextEditingValue formatCurrency(String value) {
+  final formatted = currencyFormat(value);
+  final text = '\$$formatted';
+  return TextEditingValue(
+    text: text,
+    selection: TextSelection.collapsed(offset: text.length),
+  );
+}
+
+TextEditingValue formatCurrencyList(List<double> list) {
+  final formatted = currencyFormatList(list);
+  final text = '\$$formatted';
+  return TextEditingValue(
+    text: text,
+    selection: TextSelection.collapsed(offset: text.length),
+  );
 }
