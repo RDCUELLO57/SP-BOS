@@ -39,21 +39,21 @@ class _HandlerScreenState extends State<HandlerScreen> {
   Future<void> _redirect(UserState userState) async {
     late Widget screen;
     switch (userState) {
-      case UserState.logOut:
+      case .logOut:
         {
           screen = ChangeNotifierProvider<LoginViewModel>(
             create: (context) => LoginViewModel(),
             builder: (context, child) => const LoginScreen(),
           );
         }
-      case UserState.incomplete:
+      case .incomplete:
         {
           screen = ChangeNotifierProvider<BusinessesViewModel>(
             create: (context) => BusinessesViewModel(),
             builder: (context, child) => const BusinessesScreen(),
           );
         }
-      case UserState.complete:
+      case .complete:
         {
           screen = ChangeNotifierProvider<HomeViewModel>(
             create: (context) => HomeViewModel(),

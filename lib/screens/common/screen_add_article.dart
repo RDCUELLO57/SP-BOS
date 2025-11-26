@@ -34,7 +34,7 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
                 horizontal: 24,
               ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                crossAxisAlignment: .stretch,
                 children: [
                   Expanded(
                     child: SingleChildScrollView(
@@ -46,7 +46,7 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
                               Expanded(
                                 child: TextFormField(
                                   controller: _barcodeController,
-                                  keyboardType: TextInputType.number,
+                                  keyboardType: .number,
                                   decoration: const InputDecoration(
                                     labelText: 'Código de Barras',
                                     border: OutlineInputBorder(),
@@ -68,7 +68,7 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
                           const VSpace(space: 40),
                           TextFormField(
                             controller: _descriptionController,
-                            keyboardType: TextInputType.text,
+                            keyboardType: .text,
                             maxLines: null,
                             decoration: const InputDecoration(
                               labelText: 'Descripción del Artículo',
@@ -79,8 +79,8 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
                           const VSpace(space: 40),
                           TextFormField(
                             controller: _priceController,
-                            keyboardType: TextInputType.number,
-                            textAlign: TextAlign.right,
+                            keyboardType: .number,
+                            textAlign: .right,
                             decoration: const InputDecoration(
                               labelText: 'Precio Venta',
                               prefix: Text(r'$'),

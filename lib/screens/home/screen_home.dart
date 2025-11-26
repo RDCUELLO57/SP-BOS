@@ -27,7 +27,7 @@ class HomeScreen extends StatelessWidget {
             body: RawScrollbar(
               controller: _scrollController,
               child: Align(
-                alignment: Alignment.topCenter,
+                alignment: .topCenter,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
                     maxWidth: Constants.maxWidth,

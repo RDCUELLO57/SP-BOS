@@ -52,7 +52,6 @@ class SellingPointScreen extends StatelessWidget {
                             .length,
                         itemBuilder: (context, index) {
                           final item = value.items[index];
-                          print('ITEM: $item');
                           return Dismissible(
                             key: Key('${item.id}'),
                             onDismissed: (_) => value.removeItem(index),
@@ -120,8 +119,8 @@ class TotalTextInput extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: amountController,
-      keyboardType: TextInputType.number,
-      textAlign: TextAlign.right,
+      keyboardType: .number,
+      textAlign: .right,
       readOnly: true,
       inputFormatters: [
         CurrencyInputFormatter(),

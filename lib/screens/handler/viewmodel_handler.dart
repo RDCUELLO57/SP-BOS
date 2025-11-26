@@ -78,10 +78,10 @@ class HandlerViewModel extends ChangeNotifier {
         jsonDecode(credentials) as Map<String, dynamic>,
       );
       return user.businessId != null
-          ? UserState.complete
-          : UserState.incomplete;
+          ? .complete
+          : .incomplete;
     }
-    return UserState.logOut;
+    return .logOut;
   }
 
   AppUser? getUser() {

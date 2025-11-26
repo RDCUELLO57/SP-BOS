@@ -235,7 +235,6 @@ interface class HomeSection {
 }
 
 String currencyFormat(String value) {
-  print('AQUI: $value');
   return NumberFormat.currency(
     locale: 'es',
     name: 'ARS',

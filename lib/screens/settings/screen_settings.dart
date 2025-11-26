@@ -46,7 +46,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       body: Consumer2<ThemeViewModel, SettingsViewModel>(
         builder: (context, theme, settings, child) {
-          if (settings.mode == AppMode.undefined) {
+          if (settings.mode == .undefined) {
             return const Center(child: CircularProgressIndicator());
           }
           return Center(
@@ -55,7 +55,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: .stretch,
                   children: [
                     const VSpace(space: 40),
                     Text(
@@ -66,15 +66,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     CupertinoSlidingSegmentedControl<AppMode>(
                       groupValue: settings.mode,
                       children: <AppMode, Widget>{
-                        AppMode.system: Text(
+                        .system: Text(
                           'System',
                           style: context.bodyMedium,
                         ),
-                        AppMode.light: Text(
+                        .light: Text(
                           'Light',
                           style: context.bodyMedium,
                         ),
-                        AppMode.dark: Text(
+                        .dark: Text(
                           'Dark',
                           style: context.bodyMedium,
                         ),

@@ -48,9 +48,9 @@ class LoginViewModel extends ChangeNotifier {
   /// Internal method to validate the email format.
   void _validateEmail(String email) {
     if (email.isEmpty) {
-      _emailErrorText = EmailError.emailEmpty;
+      _emailErrorText = .emailEmpty;
     } else if (!_emailRegex.hasMatch(email)) {
-      _emailErrorText = EmailError.emailNotValid;
+      _emailErrorText = .emailNotValid;
     } else {
       _emailErrorText = null;
     }

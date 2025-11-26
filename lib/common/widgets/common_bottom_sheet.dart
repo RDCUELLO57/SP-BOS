@@ -41,7 +41,7 @@ class CommonBottomSheet extends StatelessWidget {
           Expanded(
             child: SingleChildScrollView(
               child: Column(
-                mainAxisSize: MainAxisSize.min,
+                mainAxisSize: .min,
                 children: [
                   const VSpace(space: 10),
                   ...actions,
@@ -53,7 +53,7 @@ class CommonBottomSheet extends StatelessWidget {
         else
           SingleChildScrollView(
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: .min,
               children: [
                 const VSpace(space: 10),
                 ...actions,

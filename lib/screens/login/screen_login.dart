@@ -49,15 +49,15 @@ class InputSection extends StatelessWidget {
                   const Icon(Icons.lock_person_outlined, size: 120),
                   const VSpace(space: 48),
                   TextFormField(
-                    keyboardType: TextInputType.emailAddress,
+                    keyboardType: .emailAddress,
                     decoration: InputDecoration(
                       labelText: 'Email',
                       hintText: 'Enter your email',
                       border: const OutlineInputBorder(),
                       prefixIcon: const Icon(Icons.email),
                       errorText: switch (viewModel.emailErrorText) {
-                        EmailError.emailEmpty => locale.errorEmailEmpty,
-                        EmailError.emailNotValid => locale.errorEmailNotValid,
+                        .emailEmpty => locale.errorEmailEmpty,
+                        .emailNotValid => locale.errorEmailNotValid,
                         null => null,
                       },
                     ),

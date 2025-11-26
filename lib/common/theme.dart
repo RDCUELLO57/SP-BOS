@@ -13,12 +13,12 @@ class ThemeViewModel extends ChangeNotifier {
   ThemeData? _themeData;
 
   final _darkMode = ThemeData(
-    brightness: Brightness.dark,
+    brightness: .dark,
     useMaterial3: true,
   );
 
   final _lightMode = ThemeData(
-    brightness: Brightness.light,
+    brightness: .light,
     useMaterial3: true,
   );
 
@@ -32,16 +32,16 @@ class ThemeViewModel extends ChangeNotifier {
 
   ThemeData getTheme() {
     final brightness = PlatformDispatcher.instance.platformBrightness;
-    final isLight = brightness == Brightness.light;
+    final isLight = brightness == .light;
     if (_themeData == null) {
-      unawaited(setMode(AppMode.system));
+      unawaited(setMode(.system));
     }
     return _themeData ?? (isLight ? _lightMode : _darkMode);
   }
 
   ThemeData _getTheme(int mode) {
     final brightness = PlatformDispatcher.instance.platformBrightness;
-    final isLight = brightness == Brightness.light;
+    final isLight = brightness == .light;
     switch (mode) {
       case 0:
         return isLight ? _lightMode : _darkMode;
@@ -85,28 +85,28 @@ class ThemeViewModel extends ChangeNotifier {
 
   Future<void> setMode(AppMode mode) async {
     switch (mode) {
-      case AppMode.system:
+      case .system:
         await setSystemMode();
-      case AppMode.light:
+      case .light:
         await setLightMode();
-      case AppMode.dark:
+      case .dark:
         await setDarkMode();
-      case AppMode.undefined: { /* no-op*/ }
+      case .undefined: { /* no-op*/ }
     }
   }
 
   AppMode _intToMode(int mode) {
     switch (mode) {
       case 0:
-        return AppMode.undefined;
+        return .undefined;
       case 1:
-        return AppMode.system;
+        return .system;
       case 2:
-        return AppMode.light;
+        return .light;
       case 3:
-        return AppMode.dark;
+        return .dark;
       default:
-        return AppMode.system;
+        return .system;
     }
   }
 }

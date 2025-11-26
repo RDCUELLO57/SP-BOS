@@ -39,7 +39,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                 horizontal: 24,
               ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                crossAxisAlignment: .stretch,
                 children: [
                   Expanded(
                     child: SingleChildScrollView(
@@ -51,7 +51,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                               Expanded(
                                 child: TextFormField(
                                   controller: _productController,
-                                  keyboardType: TextInputType.text,
+                                  keyboardType: .text,
                                   decoration: const InputDecoration(
                                     labelText: 'Producto',
                                     border: OutlineInputBorder(),
@@ -97,8 +97,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
                           const VSpace(space: 40),
                           TextFormField(
                             controller: _quantityController,
-                            keyboardType: TextInputType.number,
-                            textAlign: TextAlign.right,
+                            keyboardType: .number,
+                            textAlign: .right,
                             decoration: const InputDecoration(
                               labelText: 'Cantidad',
                               border: OutlineInputBorder(),
@@ -112,8 +112,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
                           const VSpace(space: 20),
                           TextFormField(
                             controller: _priceController,
-                            keyboardType: TextInputType.number,
-                            textAlign: TextAlign.right,
+                            keyboardType: .number,
+                            textAlign: .right,
                             decoration: const InputDecoration(
                               labelText: 'Precio Venta',
                               prefix: Text(r'$'),
@@ -126,8 +126,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
                           IgnorePointer(
                             child: TextFormField(
                               controller: _totalController,
-                              keyboardType: TextInputType.number,
-                              textAlign: TextAlign.right,
+                              keyboardType: .number,
+                              textAlign: .right,
                               readOnly: true,
                               decoration: const InputDecoration(
                                 labelText: 'Importe',

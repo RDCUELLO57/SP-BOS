@@ -37,14 +37,14 @@ class CommonHomeItem extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: section.colors,
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+                  begin: .topLeft,
+                  end: .bottomRight,
                 ),
                 borderRadius: BorderRadius.circular(30),
               ),
               child: Center(
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisSize: .min,
                   children: [
                     Icon(
                       section.icon,
@@ -54,11 +54,11 @@ class CommonHomeItem extends StatelessWidget {
                     const SizedBox(height: 10),
                     Text(
                       section.title,
-                      textAlign: TextAlign.center,
+                      textAlign: .center,
                       style: const TextStyle(
                         fontSize: 15,
                         color: Colors.white,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: .bold,
                       ),
                     ),
                   ],
