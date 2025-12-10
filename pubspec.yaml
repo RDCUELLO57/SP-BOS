@@ -29,7 +29,7 @@ dependencies:
 
   provider: ^6.1.5+1
 
-  shared_preferences: ^2.5.3
+  shared_preferences: ^2.5.4
   shrink_flutter: ^0.0.6
 
   bloc: ^9.1.0
