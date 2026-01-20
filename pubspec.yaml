@@ -14,7 +14,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  awesome_extensions: ^2.0.26
+  awesome_extensions: ^2.1.0
   collection: ^1.19.1
   dio: ^5.9.0
   encrypt_decrypt_plus: ^2.0.0

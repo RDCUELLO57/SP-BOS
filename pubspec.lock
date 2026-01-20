@@ -53,10 +53,10 @@ packages:
     dependency: "direct main"
     description:
       name: awesome_extensions
-      sha256: "41eecb104e84df80f7f51d01cefb4c4046dc5ca40c2f4379745a472140e79fad"
+      sha256: "421d83dd4246d5ebd35c4691fd8309a5e42b95253b09cb665e5306903051e4e5"
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.26"
+    version: "2.1.0"
   badges:
     dependency: "direct main"
     description:
@@ -1260,4 +1260,4 @@ packages:
     version: "3.1.3"
 sdks:
   dart: ">=3.10.0 <4.0.0"
-  flutter: ">=3.35.0 <4.0.0"
+  flutter: ">=3.35.0"
