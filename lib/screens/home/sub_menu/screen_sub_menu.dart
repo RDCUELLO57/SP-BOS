@@ -6,61 +6,100 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:spbos/common/constants.dart';
 import 'package:spbos/common/utils.dart';
 import 'package:spbos/common/widgets/common_home_item.dart';
+import 'package:spbos/common/widgets/common_space.dart';
 import 'package:spbos/screens/home/sub_menu/selling_point/screen_selling_point.dart';
 
-class SubMenuScreen extends StatelessWidget {
+class SubMenuScreen extends StatefulWidget {
   SubMenuScreen({required this.section, super.key});
 
   final HomeSection section;
 
+  @override
+  State<SubMenuScreen> createState() => _SubMenuScreenState();
+}
+
+class _SubMenuScreenState extends State<SubMenuScreen> {
   final _scrollController = ScrollController();
+
+  String? contenido = null;
+
+  @override
+  void initState() {
+    super.initState();
+    llamadaAlaAPI();
+  }
+
+  Future<void> llamadaAlaAPI() async {
+    final llamada = Future.delayed(Duration(seconds: 1), () {
+      setState(() {
+        contenido = "HOLA!";
+      });
+    });
+    await llamada;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          section.title,
+          widget.section.title,
           textAlign: (Platform.isIOS || Platform.isMacOS)
               ? TextAlign.center
               : TextAlign.start,
           style: const TextStyle(fontSize: 18),
         ),
       ),
-      body: RawScrollbar(
-        controller: _scrollController,
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: Constants.maxWidth),
-            child: ScrollConfiguration(
-              behavior: ScrollConfiguration.of(context).copyWith(
-                scrollbars: false,
+      body: contenido == null
+          ? Center(
+              child: Column(
+                mainAxisAlignment: .center,
+                children: [
+                  Text('Estamos cargando datos',
+                  style: TextStyle(
+                    fontSize: 20,
+                  ),),
+                  VSpace(space: 60),
+                  CircularProgressIndicator(),
+                ],
               ),
-              child: SingleChildScrollView(
-                controller: _scrollController,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 25,
-                    vertical: 40,
+            )
+          : RawScrollbar(
+              controller: _scrollController,
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: Constants.maxWidth,
                   ),
-                  child: StaggeredGrid.count(
-                    crossAxisCount: 4,
-                    mainAxisSpacing: 25,
-                    crossAxisSpacing: 25,
-                    children: _selectSubMenu(context),
+                  child: ScrollConfiguration(
+                    behavior: ScrollConfiguration.of(context).copyWith(
+                      scrollbars: false,
+                    ),
+                    child: SingleChildScrollView(
+                      controller: _scrollController,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 25,
+                          vertical: 40,
+                        ),
+                        child: StaggeredGrid.count(
+                          crossAxisCount: 4,
+                          mainAxisSpacing: 25,
+                          crossAxisSpacing: 25,
+                          children: _selectSubMenu(context),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ),
-      ),
     );
   }
 
   List<Widget> _selectSubMenu(BuildContext context) {
-    if (section == HomeMenuSection.movementRegister) {
+    if (widget.section == HomeMenuSection.movementRegister) {
       return [
         StaggeredGridTile.count(
           crossAxisCellCount: 2,
@@ -95,7 +134,7 @@ class SubMenuScreen extends StatelessWidget {
           ),
         ),
       ];
-    } else if (section == HomeMenuSection.sellingSection) {
+    } else if (widget.section == HomeMenuSection.sellingSection) {
       return [
         StaggeredGridTile.count(
           crossAxisCellCount: 2,
@@ -109,20 +148,20 @@ class SubMenuScreen extends StatelessWidget {
           crossAxisCellCount: 2,
           mainAxisCellCount: 2,
           child: CommonHomeItem(
-            section: HomeSellSection.sellingPoint,
-            onTap: () {},
+            section: HomeSellSection.closingRegister,
+            onTap: () => context.push(SellingPointScreen.route()),
           ),
         ),
-        StaggeredGridTile.count(
+        const StaggeredGridTile.count(
           crossAxisCellCount: 4,
           mainAxisCellCount: 2,
           child: CommonHomeItem(
-            section: HomeSellSection.closingRegister,
-            onTap: () {},
+            section: HomeSellSection.sellingPoint,
+            onTap: null,
           ),
         ),
       ];
-    } else if (section == HomeMenuSection.providersProducts) {
+    } else if (widget.section == HomeMenuSection.providersProducts) {
       return [
         StaggeredGridTile.count(
           crossAxisCellCount: 2,
@@ -141,7 +180,7 @@ class SubMenuScreen extends StatelessWidget {
           ),
         ),
       ];
-    } else if (section == HomeMenuSection.stock) {
+    } else if (widget.section == HomeMenuSection.stock) {
       return [
         StaggeredGridTile.count(
           crossAxisCellCount: 2,

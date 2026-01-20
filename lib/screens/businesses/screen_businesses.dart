@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -9,11 +11,36 @@ import 'package:spbos/screens/handler/viewmodel_handler.dart';
 import 'package:spbos/screens/home/screen_home.dart';
 import 'package:spbos/screens/home/viewmodel_home.dart';
 
-class BusinessesScreen extends StatelessWidget {
+class BusinessesScreen extends StatefulWidget {
   const BusinessesScreen({super.key});
 
   @override
+  State<BusinessesScreen> createState() => _BusinessesScreenState();
+}
+
+class _BusinessesScreenState extends State<BusinessesScreen> {
+
+  String saludo = "Como Estas";
+  @override
+  void initState() {
+    super.initState();
+
+    // Logica API
+    llamarALaAPI();
+  }
+
+  Future<void> llamarALaAPI() async {
+    final logicaDeNegocio = Future.delayed(const Duration
+      (seconds: 5), () {
+      setState(() {
+        saludo = "Chau, me voy";
+      });
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    print('SE ACABA DE LLAMAR CON: $saludo');
     final locale = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(locale.businessSelectionTitle)),
@@ -22,30 +49,37 @@ class BusinessesScreen extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: Constants.maxWidth),
           child: Consumer<BusinessesViewModel>(
             builder: (context, model, child) {
-              return ListView(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 20,
-                  horizontal: 10,
-                ),
-                children: model.businesses
-                    .asMap()
-                    .map(
-                      (index, business) => MapEntry(
-                        index,
-                        BusinessItem(
-                          index: index,
-                          business: business,
-                          onTap: (business) async {
-                            await _saveBusiness(
-                              context,
-                              business,
-                            );
-                          },
-                        ),
+              return Column(
+                children: [
+                  Text(saludo),
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 20,
+                        horizontal: 10,
                       ),
-                    )
-                    .values
-                    .toList(),
+                      children: model.businesses
+                          .asMap()
+                          .map(
+                            (index, business) => MapEntry(
+                              index,
+                              BusinessItem(
+                                index: index,
+                                business: business,
+                                onTap: (business) async {
+                                  await _saveBusiness(
+                                    context,
+                                    business,
+                                  );
+                                },
+                              ),
+                            ),
+                          )
+                          .values
+                          .toList(),
+                    ),
+                  ),
+                ],
               );
             },
           ),

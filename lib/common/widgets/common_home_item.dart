@@ -10,7 +10,7 @@ class CommonHomeItem extends StatelessWidget {
   });
 
   final HomeSection section;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final double aspectRatio;
 
   @override
@@ -19,7 +19,7 @@ class CommonHomeItem extends StatelessWidget {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: section.colors[1],
+            color: onTap != null ? section.colors[1] : Colors.grey[800]!,
             offset: const Offset(0, 30),
             blurRadius: 30,
             spreadRadius: -15,
@@ -36,7 +36,9 @@ class CommonHomeItem extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: section.colors,
+                  colors: onTap != null
+                      ? section.colors
+                      : [Colors.grey, Colors.grey],
                   begin: .topLeft,
                   end: .bottomRight,
                 ),
@@ -49,15 +51,15 @@ class CommonHomeItem extends StatelessWidget {
                     Icon(
                       section.icon,
                       size: 40,
-                      color: Colors.white,
+                      color: onTap != null ? Colors.white : Colors.black,
                     ),
                     const SizedBox(height: 10),
                     Text(
                       section.title,
                       textAlign: .center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
-                        color: Colors.white,
+                        color: onTap != null ? Colors.white : Colors.black,
                         fontWeight: .bold,
                       ),
                     ),

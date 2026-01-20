@@ -24,6 +24,9 @@ class App extends StatelessWidget {
       ],
       child: Consumer<ThemeViewModel>(
         builder: (context, theme, child) {
+          if (theme.randomNumbers != null) {
+            print('EL PRIMER VALOR: ${theme.randomNumbers![0]}');
+          }
           return MaterialApp(
             debugShowCheckedModeBanner: !production,
             theme: theme.getTheme(),

@@ -60,9 +60,28 @@ class SellingPointScreen extends StatelessWidget {
                                 vertical: 8,
                               ),
                               child: Card(
-                                child: ListTile(
-                                  title: Text(
-                                    item.description ?? '',
+                                child: Padding(
+                                  padding: const EdgeInsets.all(10),
+                                  child: ListTile(
+                                    title: Column(
+                                      mainAxisAlignment: .end,
+                                      crossAxisAlignment: .end,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                '${item.description}',
+                                              ),
+                                            ),
+                                            Text(
+                                              'Cantidad: ${item.quantity}',
+                                            ),
+                                          ],
+                                        ),
+                                        Text('Precio: \$${item.price}'),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -94,9 +113,7 @@ class SellingPointScreen extends StatelessWidget {
   }
 
   void _calculateTotal(List<Item> list) {
-    final totalList = list
-        .map((item) => item.total)
-        .toList();
+    final totalList = list.map((item) => item.total).toList();
     _amountController.value = formatCurrencyList(totalList);
     // final formatted = currencyFormatList(totalList);
     // final text = '\$$formatted';

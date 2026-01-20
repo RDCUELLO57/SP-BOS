@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -266,3 +268,5 @@ TextEditingValue formatCurrencyList(List<double> list) {
     selection: TextSelection.collapsed(offset: text.length),
   );
 }
+
+bool isDesktop() => Platform.isMacOS || Platform.isWindows || Platform.isLinux;

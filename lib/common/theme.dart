@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,6 +12,29 @@ class ThemeViewModel extends ChangeNotifier {
 
   static const String _themeMode = 'themeMode';
   ThemeData? _themeData;
+
+  List<dynamic>? randomNumbers;
+
+  final dio = Dio();
+
+  Future<void> obtenerNegocios() async {
+    const connection = true;
+    if (connection) {
+      final response = await dio.get<List<dynamic>>(
+        "http://www.randomnumberapi"
+        ".com/api/v1"
+        ".0/random?min=100&max=1000&count=10",
+      );
+      print('${response.data}');
+      if (response.statusCode == 200) {
+        randomNumbers = response.data;
+      } else {
+        // el servidor esta caido o dio error
+      }
+    } else {
+      // Logica local en caso de que no tenga internet
+    }
+  }
 
   final _darkMode = ThemeData(
     brightness: .dark,
@@ -27,6 +51,7 @@ class ThemeViewModel extends ChangeNotifier {
     final value = shared.getInt(_themeMode);
     _themeData = _getTheme(value ?? AppMode.dark.index);
     debugPrint('${_themeData?.brightness}');
+    await obtenerNegocios();
     notifyListeners();
   }
 
@@ -91,7 +116,10 @@ class ThemeViewModel extends ChangeNotifier {
         await setLightMode();
       case .dark:
         await setDarkMode();
-      case .undefined: { /* no-op*/ }
+      case .undefined:
+        {
+          /* no-op*/
+        }
     }
   }
 
